@@ -1,13 +1,14 @@
 import { Component, Input } from '@angular/core';
 import { Move } from '../move/move.component';
 import { MoveType } from '../../models/move.model';
+import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-move-sequence',
-  imports: [Move],
+  imports: [Move, CommonModule],
   templateUrl: './move-sequence.component.html',
   styleUrl: './move-sequence.component.css',
 })
 export class MoveSequenceComponent {
-  @Input() moves: MoveType[] = [];
+  @Input({required: true}) moves: MoveType[] = [];
 }
