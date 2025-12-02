@@ -1,0 +1,30 @@
+.move-container {
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 50px;                  
+  height: 50px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  overflow: hidden;             
+}
+
+.move-icon {
+  width: 30px;                  
+  height: 30px;
+  object-fit: contain;
+  pointer-events: none;
+  transition: transform 0.2s ease;
+}
+
+.move-container.selected {
+  background-color: #e0f7ff;
+  box-shadow: 0 0 6px 2px rgba(0, 150, 255, 0.4);
+  transform: scale(1.15);
+}
+
+.move-container.selected .move-icon {
+  transform: scale(1.05);
+}

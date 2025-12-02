@@ -1,1 +1,5 @@
-<img [src]="iconPath" alt="{{moveType}}" />
+
+
+<div class="move-container" [class.selected]="selected" (click)="onClick()">
+    <img class="move-icon" [src]="iconPath" alt="{{moveType}}"/>
+</div>

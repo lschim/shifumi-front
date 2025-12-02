@@ -11,4 +11,10 @@ import { CommonModule } from '@angular/common';
 })
 export class MoveSequenceComponent {
   @Input({required: true}) moves: MoveType[] = [];
+
+  selectedIndex: number = -1;
+
+  moveSelected(index: number): void {
+    this.selectedIndex = index;
+  }
 }
