@@ -10,9 +10,9 @@ import { CommonModule } from '@angular/common';
   styleUrl: './move-sequence.component.css',
 })
 export class MoveSequenceComponent {
-  @Input({required: true}) moves: MoveType[] = [];
+  @Input({ required: true }) moves: MoveType[] = [];
 
-  selectedIndex: number = -1;
+  selectedIndex = -1;
 
   moveSelected(index: number): void {
     this.selectedIndex = index;

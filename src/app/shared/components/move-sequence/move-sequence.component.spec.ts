@@ -8,9 +8,8 @@ describe('MoveSequence', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [MoveSequenceComponent]
-    })
-    .compileComponents();
+      imports: [MoveSequenceComponent],
+    }).compileComponents();
 
     fixture = TestBed.createComponent(MoveSequenceComponent);
     component = fixture.componentInstance;

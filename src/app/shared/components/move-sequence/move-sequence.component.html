@@ -1,3 +1,7 @@
 @for (move of moves; track $index) {
-    <app-move [moveType]="move" [selected]="$index === selectedIndex" (clicked)="moveSelected($index)"></app-move>
+  <app-move
+    [moveType]="move"
+    [selected]="$index === selectedIndex"
+    (clicked)="moveSelected($index)"
+  ></app-move>
 }

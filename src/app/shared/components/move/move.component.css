@@ -3,16 +3,18 @@
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  width: 50px;                  
+  width: 50px;
   height: 50px;
   border-radius: 8px;
   cursor: pointer;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-  overflow: hidden;             
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+  overflow: hidden;
 }
 
 .move-icon {
-  width: 30px;                  
+  width: 30px;
   height: 30px;
   object-fit: contain;
   pointer-events: none;

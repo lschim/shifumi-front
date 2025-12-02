@@ -1,5 +1,11 @@
-
-
-<div class="move-container" [class.selected]="selected" (click)="onClick()">
-    <img class="move-icon" [src]="iconPath" alt="{{moveType}}"/>
+<div
+  class="move-container"
+  role="button"
+  tabindex="0"
+  [class.selected]="selected"
+  (click)="onClick()"
+  (keydown.enter)="onClick()"
+  (keydown.space)="onClick()"
+>
+  <img class="move-icon" [src]="iconPath" alt="{{ moveType }}" />
 </div>

@@ -8,10 +8,10 @@ import { MoveType } from '../../models/move.model';
   styleUrl: './move.component.css',
 })
 export class Move {
-  @Input({required: true}) moveType: MoveType = 'rock';
-  @Input() selected: boolean = false;
+  @Input({ required: true }) moveType: MoveType = 'rock';
+  @Input() selected = false;
   @Output() clicked = new EventEmitter<MoveType>();
-  
+
   get iconPath(): string {
     return `icons/${this.moveType}.png`;
   }
@@ -19,6 +19,4 @@ export class Move {
   onClick(): void {
     this.clicked.emit(this.moveType);
   }
-
-
 }
