@@ -1,17 +1,17 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { Move } from './move.component';
+import { MoveSequenceComponent } from './move-sequence';
 
-describe('Move', () => {
-  let component: Move;
-  let fixture: ComponentFixture<Move>;
+describe('MoveSequence', () => {
+  let component: MoveSequenceComponent;
+  let fixture: ComponentFixture<MoveSequenceComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [Move],
+      imports: [MoveSequenceComponent],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(Move);
+    fixture = TestBed.createComponent(MoveSequenceComponent);
     component = fixture.componentInstance;
     await fixture.whenStable();
   });

@@ -1,6 +1,6 @@
 import { Component, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import { MoveSequenceComponent } from './shared/components/move-sequence/move-sequence.component';
+import { MoveSequenceComponent } from './shared/components/move-sequence/move-sequence';
 import { MoveType } from './shared/models/move.model';
 
 @Component({

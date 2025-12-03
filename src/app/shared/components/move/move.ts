@@ -4,8 +4,8 @@ import { MoveType } from '../../models/move.model';
 @Component({
   selector: 'app-move',
   imports: [],
-  templateUrl: './move.component.html',
-  styleUrl: './move.component.css',
+  templateUrl: './move.html',
+  styleUrl: './move.css',
 })
 export class Move {
   @Input({ required: true }) moveType: MoveType = 'rock';
