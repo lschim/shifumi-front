@@ -1,3 +1,5 @@
+<div class="move-selector-container">
 @for(move of MOVES; track $index) {
     <app-move [moveType]="move" (clicked)="clickedAMove($event)"></app-move>
 }
+</div>
