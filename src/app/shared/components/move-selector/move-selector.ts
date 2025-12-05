@@ -1,5 +1,5 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
-import { Move } from "../move/move";
+import { Move } from '../move/move';
 import { MOVES, MoveType } from '../../models/move.model';
 
 @Component({

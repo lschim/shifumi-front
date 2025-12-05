@@ -6,6 +6,10 @@
   ></app-move>
 }
 
-@if(isMoveSelectedToChange()) {
-  <app-move-selector [x]="selectorX" [y]="selectorY" (selectedMove)="selectedMoveNewValue($event)"></app-move-selector>
+@if (isMoveSelectedToChange()) {
+  <app-move-selector
+    [x]="selectorX"
+    [y]="selectorY"
+    (selectedMove)="selectedMoveNewValue($event)"
+  ></app-move-selector>
 }

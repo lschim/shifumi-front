@@ -18,29 +18,28 @@ export class MoveSequenceComponent {
 
   private selectedMoveToChange = -1;
 
-  selectMoveToChange(event : {moveType: MoveType, x: number, y:number}, index : number): void {
+  selectMoveToChange(event: { moveType: MoveType; x: number; y: number }, index: number): void {
     this.selectedMoveToChange = index;
     this.selectorX = event.x;
     this.selectorY = event.y;
   }
 
   selectedMoveNewValue(newMove: MoveType): void {
-    if(this.selectedMoveToChange >= 0){
+    if (this.selectedMoveToChange >= 0) {
       this.moves[this.selectedMoveToChange] = newMove;
       this.resetMoveSelection();
     }
   }
 
-  isMoveSelectedToChange() : boolean {
+  isMoveSelectedToChange(): boolean {
     return this.selectedMoveToChange >= 0;
   }
 
-  getMoveSelectedToChange() : number {
+  getMoveSelectedToChange(): number {
     return this.selectedMoveToChange;
   }
 
   private resetMoveSelection(): void {
     this.selectedMoveToChange = -1;
   }
-
 }

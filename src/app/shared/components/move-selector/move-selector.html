@@ -1,5 +1,5 @@
 <div class="move-selector-container" [style.left.px]="x" [style.top.px]="y">
-@for(move of MOVES; track $index) {
+  @for (move of MOVES; track $index) {
     <app-move [moveType]="move" (clicked)="clickedAMove($event.moveType)"></app-move>
-}
+  }
 </div>

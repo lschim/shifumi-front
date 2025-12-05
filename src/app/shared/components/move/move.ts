@@ -10,7 +10,7 @@ import { MoveType } from '../../models/move.model';
 export class Move {
   @Input({ required: true }) moveType: MoveType = 'rock';
   @Input() selected = false;
-  @Output() clicked = new EventEmitter<{moveType: MoveType, x: number, y:number}>();
+  @Output() clicked = new EventEmitter<{ moveType: MoveType; x: number; y: number }>();
 
   @ViewChild('moveContainer', { static: true }) moveContainer!: ElementRef<HTMLDivElement>;
 
@@ -18,13 +18,17 @@ export class Move {
     return `icons/${this.moveType}.png`;
   }
 
-  onClick(event : MouseEvent): void {
-    this.clicked.emit( {moveType: this.moveType, x: event.clientX, y: event.clientY});
+  onClick(event: MouseEvent): void {
+    this.clicked.emit({ moveType: this.moveType, x: event.clientX, y: event.clientY });
   }
 
   onClickFromKeyboard(): void {
     const rect = this.moveContainer.nativeElement.getBoundingClientRect();
-    this.clicked.emit( {moveType: this.moveType, x: rect.left + rect.width / 2, y: rect.top + rect.height / 2});
+    this.clicked.emit({
+      moveType: this.moveType,
+      x: rect.left + rect.width / 2,
+      y: rect.top + rect.height / 2,
+    });
   }
 
   ngOnInitView(): void {
