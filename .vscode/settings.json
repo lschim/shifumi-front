@@ -1,0 +1,9 @@
+{
+    "editor.formatOnSave": true,
+    "editor.defaultFormatter": "prettier.prettier-vscode",
+    "eslint.format.enable": true,
+    "eslint.validate": [
+        "typescript",
+        "html"
+    ]
+}
