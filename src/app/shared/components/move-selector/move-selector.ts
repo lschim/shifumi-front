@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Output } from '@angular/core';
+import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { Move } from "../move/move";
 import { MOVES, MoveType } from '../../models/move.model';
 
@@ -9,6 +9,8 @@ import { MOVES, MoveType } from '../../models/move.model';
   styleUrl: './move-selector.css',
 })
 export class MoveSelector {
+  @Input() x = 0;
+  @Input() y = 0;
   @Output() selectedMove = new EventEmitter<MoveType>();
   MOVES = MOVES;
 

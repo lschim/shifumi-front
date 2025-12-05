@@ -1,11 +1,12 @@
 <div
+  #moveContainer
   class="move-container"
   role="button"
   tabindex="0"
   [class.selected]="selected"
-  (click)="onClick()"
-  (keydown.enter)="onClick()"
-  (keydown.space)="onClick()"
+  (click)="onClick($event)"
+  (keydown.enter)="onClickFromKeyboard()"
+  (keydown.space)="onClickFromKeyboard()"
 >
   <img class="move-icon" [src]="iconPath" alt="{{ moveType }}" />
 </div>

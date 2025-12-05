@@ -2,10 +2,10 @@
   <app-move
     [moveType]="move"
     [selected]="$index === getMoveSelectedToChange()"
-    (clicked)="selectMoveToChange($index)"
+    (clicked)="selectMoveToChange($event, $index)"
   ></app-move>
 }
 
 @if(isMoveSelectedToChange()) {
-  <app-move-selector (selectedMove)="selectedMoveNewValue($event)"></app-move-selector>
+  <app-move-selector [x]="selectorX" [y]="selectorY" (selectedMove)="selectedMoveNewValue($event)"></app-move-selector>
 }

@@ -13,10 +13,15 @@ import { MoveSelector } from '../move-selector/move-selector';
 export class MoveSequenceComponent {
   @Input({ required: true }) moves: MoveType[] = [];
 
+  selectorX = 0;
+  selectorY = 0;
+
   private selectedMoveToChange = -1;
 
-  selectMoveToChange(index: number): void {
+  selectMoveToChange(event : {moveType: MoveType, x: number, y:number}, index : number): void {
     this.selectedMoveToChange = index;
+    this.selectorX = event.x;
+    this.selectorY = event.y;
   }
 
   selectedMoveNewValue(newMove: MoveType): void {
