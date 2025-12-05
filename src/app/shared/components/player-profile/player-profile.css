@@ -1,0 +1,76 @@
+.player-profile {
+  width: 280px;
+  margin: 0 auto;
+  padding: 20px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  background: #4a97e4;
+  border-radius: 16px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+}
+
+.avatar-container {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  overflow: hidden;
+
+  border: 3px solid #e8c607;
+  background: white;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.avatar-container img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+
+  transition: transform 0.25s ease;
+}
+
+.avatar-container:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.2);
+  border-color: #4f46e5;
+}
+
+.avatar-container:hover img {
+  transform: scale(1.1);
+}
+
+.avatar-container:focus-visible {
+  transform: scale(1.05);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.2);
+  border-color: #4f46e5;
+}
+
+.player-name {
+  margin-top: 12px;
+  padding: 6px 16px;
+
+  background: #ffffff;
+  border-radius: 12px;
+
+  font-size: 16px;
+  font-weight: 600;
+
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+.separator {
+  width: 100%;
+  margin: 16px 0;
+  border: none;
+  border-top: 1px solid #ddd;
+}

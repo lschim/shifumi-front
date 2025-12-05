@@ -1,0 +1,15 @@
+<div class="player-profile">
+  <!-- Avatar -->
+  <div class="avatar-container" tabindex="0">
+    <img class="player-avatar" [src]="player.avatarPath" [alt]="player.name" />
+  </div>
+  <!-- Name -->
+  <div class="player-name">
+    {{ player.name }}
+  </div>
+  <!-- Separator -->
+  <hr class="separator" />
+
+  <!-- Moves -->
+  <app-move-sequence [moves]="player.moves"></app-move-sequence>
+</div>
