@@ -27,7 +27,6 @@ export class MoveSequenceComponent {
   selectedMoveNewValue(newMove: MoveType): void {
     if (this.selectedMoveToChange >= 0) {
       this.moves[this.selectedMoveToChange] = newMove;
-      this.resetMoveSelection();
     }
   }
 
@@ -37,6 +36,10 @@ export class MoveSequenceComponent {
 
   getMoveSelectedToChange(): number {
     return this.selectedMoveToChange;
+  }
+
+  selectorClosed(): void {
+    this.resetMoveSelection();
   }
 
   private resetMoveSelection(): void {
