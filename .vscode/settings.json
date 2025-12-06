@@ -5,5 +5,14 @@
     "eslint.validate": [
         "typescript",
         "html"
-    ]
+    ],
+  "[typescript]": {
+    "editor.defaultFormatter": "prettier.prettier-vscode"
+  },
+  "[html]": {
+    "editor.defaultFormatter": "prettier.prettier-vscode"
+  },
+  "[css]": {
+    "editor.defaultFormatter": "prettier.prettier-vscode"
+  }
 }
