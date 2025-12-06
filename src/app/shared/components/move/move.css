@@ -1,32 +1,59 @@
 .move-container {
+  width: 64px;
+  height: 64px;
+  border-radius: 16px;
+  margin: 3px;
+  background: white;
+  position: relative;
   display: inline-flex;
-  flex-direction: column;
-  justify-content: center;
   align-items: center;
-  width: 50px;
-  height: 50px;
-  border-radius: 8px;
+  justify-content: center;
   cursor: pointer;
-  transition:
-    transform 0.2s ease,
-    box-shadow 0.2s ease;
-  overflow: hidden;
+  transition: transform 0.25s ease;
 }
 
-.move-icon {
-  width: 30px;
-  height: 30px;
-  object-fit: contain;
-  pointer-events: none;
-  transition: transform 0.2s ease;
+/* Bordure magique */
+.move-container::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 16px;
+  padding: 2px;
+  background: linear-gradient(45deg, #2196f3, #e91e63);
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
 }
 
+/* Hover */
+.move-container:hover {
+  transform: scale(1.12) rotate(2deg);
+}
+
+/* Sélection */
 .move-container.selected {
-  background-color: #e0f7ff;
-  box-shadow: 0 0 6px 2px rgba(0, 150, 255, 0.4);
-  transform: scale(1.15);
+  animation: pulse 1.1s infinite;
+  transform: scale(1.12) rotate(2deg);
+
 }
 
-.move-container.selected .move-icon {
-  transform: scale(1.05);
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 4px rgba(33, 150, 243, 0.5);
+  }
+  50% {
+    box-shadow: 0 0 16px rgba(33, 150, 243, 0.9);
+  }
+  100% {
+    box-shadow: 0 0 4px rgba(33, 150, 243, 0.5);
+  }
+}
+
+/* Icône */
+.move-icon {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
 }
