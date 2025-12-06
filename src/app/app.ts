@@ -1,7 +1,7 @@
 import { Component, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import { MoveType } from './shared/models/move.model';
-import { Player } from './shared/models/player.model';
+import { MoveType } from './shared/models/move';
+import { Player } from './shared/models/player';
 import { PlayerProfile } from './shared/components/player-profile/player-profile';
 
 @Component({

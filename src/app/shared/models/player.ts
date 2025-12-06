@@ -1,4 +1,4 @@
-import { MoveType } from './move.model';
+import { MoveType } from './move';
 
 export class Player {
   private _name: string;

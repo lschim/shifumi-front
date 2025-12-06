@@ -8,7 +8,7 @@ import {
   Output,
 } from '@angular/core';
 import { Move } from '../move/move';
-import { MOVES, MoveType } from '../../models/move.model';
+import { MOVES, MoveType } from '../../models/move';
 
 @Component({
   selector: 'app-move-selector',

@@ -1,6 +1,6 @@
 import { Component, Input } from '@angular/core';
 import { Move } from '../move/move';
-import { MoveType } from '../../models/move.model';
+import { MoveType } from '../../models/move';
 import { CommonModule } from '@angular/common';
 import { MoveSelector } from '../move-selector/move-selector';
 

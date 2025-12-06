@@ -1,5 +1,5 @@
 import { Component, ElementRef, EventEmitter, Input, Output, ViewChild } from '@angular/core';
-import { MoveType } from '../../models/move.model';
+import { MoveType } from '../../models/move';
 
 @Component({
   selector: 'app-move',

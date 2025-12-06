@@ -1,6 +1,6 @@
 import { Component, Input } from '@angular/core';
 import { MoveSequenceComponent } from '../move-sequence/move-sequence';
-import { Player } from '../../models/player.model';
+import { Player } from '../../models/player';
 
 @Component({
   selector: 'app-player-profile',
