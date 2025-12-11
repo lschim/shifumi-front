@@ -1,0 +1,17 @@
+.player-card {
+  text-align: center;
+  transition: transform 1s ease-out;
+}
+
+.player-card.animate-in {
+  transform: translateX(150px);
+}
+
+.player-card.right.animate-in {
+  transform: translateX(-150px);
+}
+
+.player-avatar {
+  width: 80px;
+  border-radius: 50%;
+}
