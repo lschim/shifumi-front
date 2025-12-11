@@ -1,0 +1,52 @@
+.fight-animation-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 280px;
+  padding: 20px;
+  position: relative;
+}
+
+.fight-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 200px;
+}
+
+
+.fight-button {
+  --grad-start: #ff4d4d;
+  --grad-end: #ff9933;
+
+  display: inline-block;
+  padding: 12px 28px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: white;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+
+  background: linear-gradient(135deg, var(--grad-start), var(--grad-end));
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+
+  box-shadow: 0 4px 8px rgba(0,0,0,0.25),
+              0 0 12px rgba(255,100,50,0.4);
+
+  transition: transform 0.15s ease, box-shadow 0.2s ease,
+              filter 0.2s ease;
+}
+
+.fight-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(0,0,0,0.28),
+              0 0 16px rgba(255,120,60,0.5);
+  filter: brightness(1.05);
+}
+
+.fight-button:active {
+  transform: translateY(0px) scale(0.96);
+  box-shadow: 0 3px 6px rgba(0,0,0,0.2);
+}

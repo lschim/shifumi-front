@@ -12,6 +12,8 @@ export interface RoundResult {
 }
 
 export interface FightResult {
+  player1: Player;
+  player2: Player;
   winner: 'player1' | 'player2';
   player1Moves: MoveType[];
   player2Moves: MoveType[];
@@ -47,6 +49,8 @@ export function resolveFight(player1: Player, player2: Player): FightResult {
   }
 
   return {
+    player1: player1,
+    player2: player2,
     player1Moves: player1.moves,
     player2Moves: player2.moves,
     roundResults,

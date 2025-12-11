@@ -1,0 +1,38 @@
+@if (phase() === 'intro') {
+  <button class="fight-button" (click)="launchFight()">Test Fight</button>
+}
+
+@if (phase() !== 'intro') {
+  <div class="fight-animation-container">
+    <!-- Player Left -->
+    <app-player-card
+      [player]="fightResult.player1"
+      position="left"
+      [animateIn]="phase() === 'move-in'"
+    />
+
+    <div class="fight-center">
+      @if (phase() === 'fight-banner') {
+        <app-fight-banner />
+      }
+
+      @if (phase() === 'rounds') {
+        <app-round-viewer
+          [round]="fightResult.roundResults[currentRoundIndex()]"
+          [roundIndex]="currentRoundIndex()"
+        />
+      }
+
+      @if (phase() === 'winner') {
+        <app-winner-banner [winner]="fightResult.winner" />
+      }
+    </div>
+
+    <!-- Player Right -->
+    <app-player-card
+      [player]="fightResult.player2"
+      position="right"
+      [animateIn]="phase() === 'move-in'"
+    />
+  </div>
+}
