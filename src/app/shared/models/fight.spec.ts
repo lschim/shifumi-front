@@ -4,20 +4,51 @@ import { Player } from './player';
 describe('Fight engine', () => {
   describe('Single round resolution', () => {
     it('rock beats scissors', () => {
-      expect(resolveRound('rock', 'scissors').winner).toBe('player1');
+      expect(resolveRound('rock', 'scissors', { player1: 0, player2: 0 })).toEqual({
+        winner: 'player1',
+        player1Move: 'rock',
+        player2Move: 'scissors',
+        scoreAfterRound: { player1: 1, player2: 0 },
+      });
     });
 
     it('paper beats rock', () => {
-      expect(resolveRound('paper', 'rock').winner).toBe('player1');
+      expect(resolveRound('paper', 'rock', { player1: 0, player2: 0 })).toEqual({
+        winner: 'player1',
+        player1Move: 'paper',
+        player2Move: 'rock',
+        scoreAfterRound: { player1: 1, player2: 0 },
+      });
     });
 
     it('scissors beats paper', () => {
-      expect(resolveRound('scissors', 'paper').winner).toBe('player1');
+      expect(resolveRound('scissors', 'paper', { player1: 0, player2: 0 })).toEqual({
+        winner: 'player1',
+        player1Move: 'scissors',
+        player2Move: 'paper',
+        scoreAfterRound: { player1: 1, player2: 0 },
+      });
     });
 
     it('same moves is draw', () => {
-      expect(resolveRound('rock', 'rock').winner).toBe('draw');
-      expect(resolveRound('paper', 'paper').winner).toBe('draw');
+      expect(resolveRound('rock', 'rock', { player1: 0, player2: 0 })).toEqual({
+        winner: 'draw',
+        player1Move: 'rock',
+        player2Move: 'rock',
+        scoreAfterRound: { player1: 0, player2: 0 },
+      });
+      expect(resolveRound('paper', 'paper', { player1: 0, player2: 0 })).toEqual({
+        winner: 'draw',
+        player1Move: 'paper',
+        player2Move: 'paper',
+        scoreAfterRound: { player1: 0, player2: 0 },
+      });
+      expect(resolveRound('scissors', 'scissors', { player1: 0, player2: 0 })).toEqual({
+        winner: 'draw',
+        player1Move: 'scissors',
+        player2Move: 'scissors',
+        scoreAfterRound: { player1: 0, player2: 0 },
+      });
     });
   });
 
@@ -45,8 +76,8 @@ describe('Fight engine', () => {
 
       const fightResult = resolveFight(player1, player2);
       expect(fightResult.winner).toBe('player1');
-      expect(fightResult.score.player1).toBe(3);
-      expect(fightResult.score.player2).toBe(2);
+      expect(fightResult.finalScore.player1).toBe(3);
+      expect(fightResult.finalScore.player2).toBe(2);
       expect(fightResult.roundResults.length).toBe(6);
     });
 
@@ -57,7 +88,9 @@ describe('Fight engine', () => {
 
       const fightResult = resolveFight(player1, player2);
       expect(fightResult.winner).toBeTruthy();
-      expect(fightResult.score.player1 === 3 || fightResult.score.player2 === 3).toBe(true);
+      expect(fightResult.finalScore.player1 === 3 || fightResult.finalScore.player2 === 3).toBe(
+        true,
+      );
     });
   });
 });

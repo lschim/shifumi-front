@@ -5,10 +5,16 @@ export const ROUNDS_TO_WIN = 3;
 export const MOVES_PER_PLAYER = 10;
 const MAX_ROUNDS = 100;
 
+export interface Score {
+  player1: number;
+  player2: number;
+}
+
 export interface RoundResult {
   winner: 'player1' | 'player2' | 'draw';
   player1Move: MoveType;
   player2Move: MoveType;
+  scoreAfterRound: Score;
 }
 
 export interface FightResult {
@@ -18,31 +24,27 @@ export interface FightResult {
   player1Moves: MoveType[];
   player2Moves: MoveType[];
   roundResults: RoundResult[];
-  score: {
-    player1: number;
-    player2: number;
-  };
+  finalScore: Score;
 }
 
 export function resolveFight(player1: Player, player2: Player): FightResult {
-  let player1Score = 0;
-  let player2Score = 0;
   const roundResults: RoundResult[] = [];
   let currentRound = 0;
+  const currentScore: Score = { player1: 0, player2: 0 };
 
   while (
-    player1Score < ROUNDS_TO_WIN &&
-    player2Score < ROUNDS_TO_WIN &&
+    currentScore.player1 < ROUNDS_TO_WIN &&
+    currentScore.player2 < ROUNDS_TO_WIN &&
     currentRound < MAX_ROUNDS
   ) {
     //Go random if overflow of player moves
     const move1 = player1.moves[currentRound] ?? randomMove();
     const move2 = player2.moves[currentRound] ?? randomMove();
-    const roundResult = resolveRound(move1, move2);
+    const roundResult = resolveRound(move1, move2, currentScore);
     if (roundResult.winner === 'player1') {
-      player1Score++;
+      currentScore.player1++;
     } else if (roundResult.winner === 'player2') {
-      player2Score++;
+      currentScore.player2++;
     }
     roundResults.push(roundResult);
     currentRound++;
@@ -54,25 +56,43 @@ export function resolveFight(player1: Player, player2: Player): FightResult {
     player1Moves: player1.moves,
     player2Moves: player2.moves,
     roundResults,
-    score: { player1: player1Score, player2: player2Score },
-    winner: player1Score > player2Score ? 'player1' : 'player2',
+    finalScore: { player1: currentScore.player1, player2: currentScore.player2 },
+    winner: currentScore.player1 > currentScore.player2 ? 'player1' : 'player2',
   };
 }
 
-export function resolveRound(move1: MoveType, move2: MoveType): RoundResult {
+function increaseScore(currentScore: Score, winner: 'player1' | 'player2' | 'draw'): Score {
+  if (winner === 'player1') {
+    return { player1: currentScore.player1 + 1, player2: currentScore.player2 };
+  } else if (winner === 'player2') {
+    return { player1: currentScore.player1, player2: currentScore.player2 + 1 };
+  } else {
+    return currentScore;
+  }
+}
+
+export function resolveRound(move1: MoveType, move2: MoveType, currentScore: Score): RoundResult {
   if (move1 === move2) {
-    return { player1Move: move1, player2Move: move2, winner: 'draw' };
+    return {
+      player1Move: move1,
+      player2Move: move2,
+      winner: 'draw',
+      scoreAfterRound: currentScore,
+    };
   }
 
-  const player1Wins =
+  const winner =
     (move1 === 'rock' && move2 === 'scissors') ||
     (move1 === 'paper' && move2 === 'rock') ||
-    (move1 === 'scissors' && move2 === 'paper');
+    (move1 === 'scissors' && move2 === 'paper')
+      ? 'player1'
+      : 'player2';
 
   return {
     player1Move: move1,
     player2Move: move2,
-    winner: player1Wins ? 'player1' : 'player2',
+    winner: winner,
+    scoreAfterRound: increaseScore(currentScore, winner),
   };
 }
 
