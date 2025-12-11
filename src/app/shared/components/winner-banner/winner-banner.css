@@ -1,0 +1,10 @@
+.winner-banner {
+  font-size: 3rem;
+  color: gold;
+  animation: glow 1s infinite alternate ease-in-out;
+}
+
+@keyframes glow {
+  from { text-shadow: 0 0 4px gold; }
+  to   { text-shadow: 0 0 20px gold; }
+}
