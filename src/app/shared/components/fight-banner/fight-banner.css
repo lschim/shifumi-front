@@ -1,0 +1,10 @@
+.fight-banner {
+  font-size: 4rem;
+  color: red;
+  animation: pop 0.4s ease-out;
+}
+
+@keyframes pop {
+  from { transform: scale(0.4); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
